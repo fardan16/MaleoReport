@@ -72,6 +72,7 @@ Server berjalan di `http://localhost:8080` dan otomatis menyajikan halaman web d
 
 ```bash
 go test ./...
+# Pastikan PostgreSQL Docker aktif sebelum menjalankan integration test:
 go test -tags=integration ./internal/handler -run TestLiveEndToEnd
 ```
 

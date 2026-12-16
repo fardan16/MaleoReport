@@ -11,11 +11,13 @@ cd ../backend
 go run ./cmd/api
 ```
 
-Atau jalankan terpisah di port `3000`:
+Atau jalankan terpisah di port `3000` (request API otomatis diarahkan ke `http://localhost:8080`):
 
 ```bash
 go run serve.go
 ```
+
+Catatan: peta interaktif Leaflet menggunakan *tile* OpenStreetMap sehingga membutuhkan koneksi internet di browser untuk memuat gambar peta.
 
 ## Fitur per Role
 

@@ -34,14 +34,21 @@ Dokumentasi detail:
 
 ## Menjalankan Proyek
 
-1. Jalankan PostgreSQL melalui Docker:
+1. Clone repository ini:
+
+```bash
+git clone https://github.com/fardan16/MaleoReport.git
+cd MaleoReport
+```
+
+2. Jalankan PostgreSQL melalui Docker:
 
 ```bash
 cd backend
 docker compose up -d postgres
 ```
 
-2. Salin konfigurasi environment dan jalankan server:
+3. Salin konfigurasi environment dan jalankan server:
 
 ```bash
 cp .env.example .env    # Windows CMD: copy .env.example .env
@@ -49,6 +56,13 @@ go run ./cmd/api
 ```
 
 Server berjalan di `http://localhost:8080`, melayani REST API di `/api/v1` sekaligus halaman web dari `../frontend`. Migrasi skema (6 tabel relasional) serta data awal 13 kabupaten/kota Sulawesi Tengah dan 12 OPD wilayah Pasigala (Kota Palu, Kab. Sigi, Kab. Donggala) dijalankan otomatis saat startup.
+
+## Panduan Mencoba Aplikasi (`http://localhost:8080`)
+
+1. **Publik & Lacak Tiket:** Buka `http://localhost:8080`, lihat daftar aduan/filter, lalu coba menu **Lacak Tiket** dengan kode `MLR-2026-0001` atau `MLR-2026-0004`.
+2. **Warga:** Klik **Masuk**, pilih tombol demo **Warga** (atau daftar baru dengan NIK 16 digit), lalu buka **Buat Aduan** — pilih kategori, wilayah, titik lokasi di peta, unggah 1–3 foto, dan kirim.
+3. **Admin Dinas:** Keluar lalu masuk sebagai **Admin** (`ADM-SLT-01`). Buka **Panel Admin** → klik **Kelola** pada laporan berstatus *Menunggu* (misal `MLR-2026-0003`) untuk melihat penugasan otomatis sesuai wilayah & bidang kategori, lalu simpan keputusan.
+4. **Tim OPD:** Keluar lalu masuk sebagai **Petugas (OPD)** (`petugas.palu@maleoreport.id` / `petugas123`). Buka **Tugas Saya**, ubah status ke *Dikerjakan* lalu *Selesai* (wajib unggah foto bukti), dan cek tab **Rekap Bulanan** + **Export Excel**.
 
 ## Reset Database ke Kondisi Awal
 

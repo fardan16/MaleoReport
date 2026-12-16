@@ -1,0 +1,24 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Docs lokal
+PRD.md
+
+# Environment
+.env
+backend/.env
+
+# Build outputs
+backend/bin/
+*.exe
+
+# Runtime files
+backend/uploads/*
+!backend/uploads/.gitkeep
+!backend/uploads/seed-*.png
+backend/logs/*
+!backend/logs/.gitkeep
+backend/exports/*

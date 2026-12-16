@@ -1,0 +1,13 @@
+# Environment
+.env
+
+# Build outputs
+bin/
+*.exe
+
+# Runtime files
+uploads/*
+!uploads/.gitkeep
+!uploads/seed-*.png
+logs/*
+!logs/.gitkeep

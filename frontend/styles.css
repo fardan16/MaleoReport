@@ -1,0 +1,111 @@
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+.nav-btn {
+  color: #475569;
+}
+
+.nav-btn:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.nav-btn.active {
+  background-color: #f0fdfa;
+  color: #0f766e;
+}
+
+.admin-tab-btn {
+  background-color: #ffffff;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.admin-tab-btn.active {
+  background-color: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.status-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.status-verified {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+.status-in_progress {
+  background-color: #e0e7ff;
+  color: #3730a3;
+}
+
+.status-resolved {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.status-rejected {
+  background-color: #ffe4e6;
+  color: #9f1239;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 0.3125rem;
+  top: 0.65rem;
+  bottom: 0;
+  width: 2px;
+  background-color: #e2e8f0;
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 0.28rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background-color: #0f766e;
+  border: 2px solid #ccfbf1;
+}
+
+.star-btn {
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #cbd5e1;
+  transition: color 0.12s ease;
+}
+
+.star-btn.active {
+  color: #f59e0b;
+}

@@ -1,0 +1,255 @@
+{
+  "info": {
+    "name": "MaleoReport API",
+    "description": "Portal Pengaduan Infrastruktur & Fasilitas Umum Sulawesi Tengah",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "petugas_token", "value": "" },
+    { "key": "admin_token", "value": "" },
+    { "key": "staff_id", "value": "3" },
+    { "key": "category_id", "value": "1" },
+    { "key": "regency_id", "value": "1" },
+    { "key": "report_id", "value": "1" },
+    { "key": "ticket_code", "value": "MLR-2026-0001" },
+    { "key": "appeal_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Health & Stats",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "url": "{{base_url}}/health" } },
+        { "name": "Report Statistics", "request": { "method": "GET", "url": "{{base_url}}/api/v1/stats" } }
+      ]
+    },
+    {
+      "name": "2. Auth & Profil",
+      "item": [
+        {
+          "name": "Register Warga (Wajib NIK 16 Digit)",
+          "event": [{ "listen": "test", "script": { "exec": ["const res = pm.response.json(); if (res.data && res.data.token) { pm.environment.set('token', res.data.token); pm.collectionVariables.set('token', res.data.token); }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nik\": \"7271022005980009\",\n  \"name\": \"Rizky Palu\",\n  \"email\": \"rizky@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"085241112233\"\n}" },
+            "url": "{{base_url}}/api/v1/auth/register"
+          }
+        },
+        {
+          "name": "Login Warga (Demo)",
+          "event": [{ "listen": "test", "script": { "exec": ["const res = pm.response.json(); if (res.data && res.data.token) { pm.environment.set('token', res.data.token); pm.collectionVariables.set('token', res.data.token); }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"warga@maleoreport.id\",\n  \"password\": \"warga123\"\n}" },
+            "url": "{{base_url}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Login Dinas PU Kota Palu (Demo)",
+          "event": [{ "listen": "test", "script": { "exec": ["const res = pm.response.json(); if (res.data && res.data.token) { pm.environment.set('petugas_token', res.data.token); pm.collectionVariables.set('petugas_token', res.data.token); if (res.data.user) { pm.environment.set('staff_id', res.data.user.id); pm.collectionVariables.set('staff_id', res.data.user.id); } }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"petugas.palu@maleoreport.id\",\n  \"password\": \"petugas123\"\n}" },
+            "url": "{{base_url}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Login Admin (Demo)",
+          "event": [{ "listen": "test", "script": { "exec": ["const res = pm.response.json(); if (res.data && res.data.token) { pm.environment.set('admin_token', res.data.token); pm.collectionVariables.set('admin_token', res.data.token); }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@maleoreport.id\",\n  \"password\": \"admin123\"\n}" },
+            "url": "{{base_url}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Get Profile (/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/v1/auth/me"
+          }
+        },
+        {
+          "name": "Update Profile (/me)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Andi Pratama\",\n  \"phone\": \"08524100002\"\n}" },
+            "url": "{{base_url}}/api/v1/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Categories & Regencies (Master)",
+      "item": [
+        { "name": "List Categories", "request": { "method": "GET", "url": "{{base_url}}/api/v1/categories" } },
+        {
+          "name": "Create Category (Admin)",
+          "event": [{ "listen": "test", "script": { "exec": ["const res = pm.response.json(); if (res.data && res.data.id) { pm.environment.set('category_id', res.data.id); pm.collectionVariables.set('category_id', res.data.id); }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Air Bersih\",\n  \"description\": \"Gangguan pipa dan jaringan air bersih\"\n}" },
+            "url": "{{base_url}}/api/v1/categories"
+          }
+        },
+        {
+          "name": "Update Category (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Air Bersih & Sanitasi\",\n  \"description\": \"Gangguan pipa dan sanitasi umum\"\n}" },
+            "url": "{{base_url}}/api/v1/categories/{{category_id}}"
+          }
+        },
+        {
+          "name": "Delete Category (Admin)",
+          "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }], "url": "{{base_url}}/api/v1/categories/{{category_id}}" }
+        },
+        { "name": "List Regencies (13 Kab/Kota Sulteng)", "request": { "method": "GET", "url": "{{base_url}}/api/v1/regencies" } }
+      ]
+    },
+    {
+      "name": "4. Reports, Penugasan, Rating & Banding",
+      "item": [
+        { "name": "List Reports (Public + Filter)", "request": { "method": "GET", "url": "{{base_url}}/api/v1/reports?status=&regency_id=&category_id=&month=&year=&search=" } },
+        { "name": "Track Report by Ticket Code", "request": { "method": "GET", "url": "{{base_url}}/api/v1/reports/track/{{ticket_code}}" } },
+        { "name": "List My Reports (Warga)", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/v1/reports/mine" } },
+        {
+          "name": "Create Report (Wajib 1-3 Foto + Lokasi)",
+          "event": [{ "listen": "test", "script": { "exec": ["const res = pm.response.json(); if (res.data && res.data.id) { pm.environment.set('report_id', res.data.id); pm.collectionVariables.set('report_id', res.data.id); } if (res.data && res.data.ticket_code) { pm.environment.set('ticket_code', res.data.ticket_code); pm.collectionVariables.set('ticket_code', res.data.ticket_code); }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"category_id\": 1,\n  \"regency_id\": 1,\n  \"title\": \"Aspal Berlubang di Jl. Sam Ratulangi\",\n  \"description\": \"Lubang cukup dalam di lajur kiri dekat simpang empat.\",\n  \"address\": \"Jl. Sam Ratulangi, Besusu Barat, Kota Palu\",\n  \"latitude\": -0.8920,\n  \"longitude\": 119.8710,\n  \"photos\": [\"/uploads/seed-drainase-palu.png\"]\n}" },
+            "url": "{{base_url}}/api/v1/reports"
+          }
+        },
+        {
+          "name": "Find Nearest OPD by Category (Admin)",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }], "url": "{{base_url}}/api/v1/admin/staff/nearest?report_id={{report_id}}" }
+        },
+        {
+          "name": "Verify & Assign OPD (Admin - Tanpa Foto)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"verified\",\n  \"assigned_to\": {{staff_id}},\n  \"note\": \"Terverifikasi, disalurkan ke OPD bidang terkait\"\n}" },
+            "url": "{{base_url}}/api/v1/reports/{{report_id}}/status"
+          }
+        },
+        {
+          "name": "List Assigned Tasks (Petugas OPD)",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{petugas_token}}" }], "url": "{{base_url}}/api/v1/reports/assigned" }
+        },
+        {
+          "name": "Start Work -> in_progress (Petugas OPD)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{petugas_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"in_progress\",\n  \"note\": \"Tim mulai mengerjakan perbaikan di lokasi\"\n}" },
+            "url": "{{base_url}}/api/v1/reports/{{report_id}}/status"
+          }
+        },
+        {
+          "name": "Resolve Report -> Wajib Foto Bukti (Petugas OPD)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{petugas_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"resolved\",\n  \"note\": \"Perbaikan aspal selesai dan aman dilalui\",\n  \"photos\": [\"/uploads/seed-talise-progress.png\"]\n}" },
+            "url": "{{base_url}}/api/v1/reports/{{report_id}}/status"
+          }
+        },
+        {
+          "name": "Rate Report (Warga - Rating 1-3 Wajib Alasan)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"rating\": 2,\n  \"feedback\": \"Bagian pinggir jalan masih sedikit bergelombang menurut warga sekitar.\"\n}" },
+            "url": "{{base_url}}/api/v1/reports/{{report_id}}/rating"
+          }
+        },
+        {
+          "name": "Submit Rating Appeal (Petugas - Wajib Foto & Alasan)",
+          "event": [{ "listen": "test", "script": { "exec": ["const res = pm.response.json(); if (res.data && res.data.id) { pm.environment.set('appeal_id', res.data.id); pm.collectionVariables.set('appeal_id', res.data.id); }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{petugas_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"reason\": \"Pekerjaan sudah sesuai standar teknis dan diverifikasi pengawas lapangan.\",\n  \"photos\": [\"/uploads/seed-talise-progress.png\"]\n}" },
+            "url": "{{base_url}}/api/v1/reports/{{report_id}}/appeal"
+          }
+        },
+        {
+          "name": "List Appeals (Admin)",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }], "url": "{{base_url}}/api/v1/admin/appeals" }
+        },
+        {
+          "name": "Review Appeal (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"approved\",\n  \"admin_note\": \"Bukti foto sesuai standar, rating dikecualikan dari skor tim\"\n}" },
+            "url": "{{base_url}}/api/v1/admin/appeals/{{appeal_id}}"
+          }
+        },
+        {
+          "name": "Delete Report (Admin)",
+          "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }], "url": "{{base_url}}/api/v1/reports/{{report_id}}" }
+        }
+      ]
+    },
+    {
+      "name": "5. Kelola Tim OPD & Export Rekap",
+      "item": [
+        {
+          "name": "List Staff / OPD Metrics (Admin)",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }], "url": "{{base_url}}/api/v1/admin/staff" }
+        },
+        {
+          "name": "Create Staff / OPD (Admin - Tanpa NIK & Shift)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Dinas PUPR Kab. Poso\",\n  \"email\": \"pupr.poso@maleoreport.id\",\n  \"password\": \"petugas123\",\n  \"phone\": \"0452-21001\",\n  \"regency_id\": 5,\n  \"category_ids\": [1, 3]\n}" },
+            "url": "{{base_url}}/api/v1/admin/staff"
+          }
+        },
+        {
+          "name": "Toggle Staff Active (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"is_active\": true\n}" },
+            "url": "{{base_url}}/api/v1/admin/staff/{{staff_id}}"
+          }
+        },
+        {
+          "name": "Monthly OPD Report (Petugas)",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{petugas_token}}" }], "url": "{{base_url}}/api/v1/reports/assigned/monthly?month=12&year=2026" }
+        },
+        {
+          "name": "Export Monthly OPD Excel (.xlsx)",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{petugas_token}}" }], "url": "{{base_url}}/api/v1/reports/assigned/export/excel?month=12&year=2026" }
+        },
+        {
+          "name": "Export Reports JSON (Admin)",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }], "url": "{{base_url}}/api/v1/reports/export" }
+        },
+        {
+          "name": "Export Reports & OPD Metrics Excel (.xlsx)",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }], "url": "{{base_url}}/api/v1/reports/export/excel" }
+        }
+      ]
+    }
+  ]
+}
